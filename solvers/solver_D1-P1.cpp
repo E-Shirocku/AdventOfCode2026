@@ -2,6 +2,19 @@
 #include <string>
 #include <iostream>
 #include <map>
+#include <climits>
+
+int getMinOut(std::map<int, int>& idMap) {
+	std::pair<int, int> min = {0, INT_MAX};
+	for (auto pair : idMap) {
+		if (pair.second < min.second) {
+			min.first = pair.first;
+			min.second = pair.second;
+		}
+	}
+	idMap.erase(min.first);
+	return min.first;
+}
 
 int getMaxOut(std::map<int, int>& idMap) {
     std::pair<int, int> max = {0, 0};
@@ -29,10 +42,13 @@ int main(int argc, char *argv[]){
             idMap.emplace(currentId, 1);
         }else(idMap.at(currentId))++;
     }
-    int result = 1;
+    int resultP1 = 1;
+    int resultP2 = 1;
     for (int i = 0 ; i < 3 ; i++) {
-        result *= getMaxOut(idMap);
+        resultP1 *= getMaxOut(idMap);
+        resultP2 *= getMinOut(idMap);
     }
-    std::cout << result;
-    return result;
+    std::cout << resultP1 << "\n";
+    std::cout << resultP2 << "\n";
+    return 0;
 }
