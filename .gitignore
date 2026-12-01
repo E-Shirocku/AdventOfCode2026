@@ -1,1 +1,5 @@
-input*
+inputs
+CMakeLists.txt
+build
+cmake-build-debug
+.idea
