@@ -2,6 +2,7 @@
 #include <string>
 #include <iostream>
 #include <map>
+#include <algorithm>
 
 int main(int argc, char *argv[]){
 
@@ -19,7 +20,10 @@ int main(int argc, char *argv[]){
     std::ifstream file(argv[1]);
     std::string str;
     std::getline(file, str);
-
+    std::string order = "rvbgyo";
+    std::sort(str.begin(), str.end(), [&](char a, char b) {
+        return order.find(a) < order.find(b);
+    });
     for (char next : str) {
         if (next == current)resultP1 += 6;
         else {
